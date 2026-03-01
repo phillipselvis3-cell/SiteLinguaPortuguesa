@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Língua Portuguesa — Domine o Idioma</title>
+    <link rel="icon" href="logo1.png" type="image/png">
 
     <style>
         * {
@@ -56,8 +57,8 @@
 <body>
 
     <div id="intro">
-        <video id="introVideo" autoplay muted>
-            <source src="videos/Animate Word Website Entry 5Cbb59f0ff.mp4" type="video/mp4">
+        <video id="introVideo" autoplay muted playsinline preload="auto">
+            <source src="Animate Word Website Entry 5Cbb59f0ff.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -65,13 +66,17 @@
         const video = document.getElementById("introVideo");
         const intro = document.getElementById("intro");
 
-        video.addEventListener("ended", () => {
+        function irParaHome() {
             intro.style.opacity = "0";
-
             setTimeout(() => {
                 window.location.href = "home.html";
             }, 1000);
-        });
+        }
+
+        video.addEventListener("ended", irParaHome);
+
+        // fallback para iPhone
+        setTimeout(irParaHome, 4500);
     </script>
 
 </body>
